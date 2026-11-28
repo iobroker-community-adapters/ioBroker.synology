@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "synology",
-    "version": "4.2.0",
+    "version": "4.2.1",
     "news": {
+      "4.2.1": {
+        "en": "Removed invalid defaults from object-valued command states.\nAutomatically requested a fresh TOTP code after the first authentication rejection and reported a subsequent rejection.",
+        "de": "Ungültige Standardwerte aus Befehlszuständen mit Objektwerten entfernt.\nNach der ersten Ablehnung der Authentifizierung wurde automatisch ein neuer TOTP-Code angefordert; eine weitere Ablehnung wurde gemeldet.",
+        "ru": "Удалены недействительные значения по умолчанию из состояний команд с объектно-значными значениями.\nАвтоматически запросил новый код TOTP после первого отклонения аутентификации и сообщил о последующем отклонении.",
+        "pt": "Removeu padrões inválidos de comandos com valor de objeto.\nSolicitou automaticamente um novo código TOTP após a primeira rejeição de autenticação e relatou outra.",
+        "nl": "Ongeldige standaardwaarden verwijderd uit opdrachtstatussen met een waarde voor objecten.\nNa de eerste afwijzing van de authenticatie werd automatisch een nieuwe TOTP-code aangevraagd en een daaropvolgende afwijzing gemeld.",
+        "fr": "Les valeurs par défaut non valides ont été supprimées des objets.\nA automatiquement demandé un nouveau code TOTP après le premier refus d'authentification et a signalé un autre rejet.",
+        "it": "Rimossi i valori predefiniti non validi dai comandi a oggetti.\nHa richiesto automaticamente un nuovo codice TOTP dopo il primo rifiuto di autenticazione e un successivo rifiuto.",
+        "es": "Se eliminaron los valores no válidos de los estados de comando\nSolicitó automáticamente un código TOTP nuevo tras el primer rechazo de autenticación y denunció un rechazo posterior.",
+        "pl": "Usunięto nieprawidłowe ustawienia domyślne ze stanów poleceń o wartości obiektowej.\nAutomatycznie poprosił o nowy kod TOTP po pierwszym odrzuceniu uwierzytelnienia i zgłosił późniejsze odrzucenie.",
+        "uk": "Вилучено недійсні типові значення зі станів команд із значенням об'єкта.\nАвтоматично запитував новий код TOTP після першого відхилення автентифікації та повідомив про подальше відхилення.",
+        "zh-cn": "从对象值命令状态中删除了无效的默认值。\n在第一次身份验证被拒绝后自动请求新的 TOTP 代码，并报告了随后的拒绝。"
+      },
       "4.2.0": {
         "en": "Updated syno to 3.2.0 with native per-login OTP callbacks; preserved session-safe 2FA handling; corrected object defaults and startup delays.\nAdded a help message describing supported adapter messages and commands.\nFixed VideoStation DTV routing and invalid getSnapshot request handling.",
         "de": "syno auf 3.2.0 aktualisiert und native OTP-Rückrufe pro Anmeldung eingeführt. Sichere 2FA-Sitzungsverwaltung beibehalten sowie Objekt-Standardwerte und Startverzögerungen korrigiert.\nHilfenachricht mit Beschreibung der unterstützten Adapter-Nachrichten und -Befehle hinzugefügt.\nDTV-Routing von VideoStation und Behandlung ungültiger getSnapshot-Anfragen korrigiert.",
@@ -80,19 +93,6 @@
         "pl": "Dodano strzeżony zapasowy FFmpeg dla migawek aparatu H.265.\nDodano opcjonalne badanie atrybutu SMART nad SSH.\nZmieniono rejestrowanie błędów SSH z debugowania na ostrzeżenie.",
         "uk": "Додано захищену резервну копію FFmpeg для знімків камери H.265.\nДодано додаткове опитування атрибутів SMART через SSH.\nЗмінено реєстрацію помилок SSH з налагодження на попередження.",
         "zh-cn": "为 H.265 摄像机快照添加了受保护的 FFmpeg 后备功能。\n添加了通过 SSH 进行可选的 SMART 属性轮询。\n将 SSH 错误记录从调试更改为警告。"
-      },
-      "3.2.1": {
-        "en": "Rebuild the snapshot link immediately when a camera ID changes.",
-        "de": "Bei Änderung der Kamera-ID den Snapshot-Link sofort neu.",
-        "ru": "Сразу же восстановите ссылку на снимок при изменении идентификатора камеры.",
-        "pt": "Reconstrua o link da foto assim que o ID da câmera mudar.",
-        "nl": "Herbouw de link naar de momentopname onmiddellijk wanneer een camera-ID verandert.",
-        "fr": "Recréez le lien de la photo dès que l'identifiant de la caméra change.",
-        "it": "Ricostruisca subito lo snapshot link quando cambia l'ID.",
-        "es": "Reconstruir el enlace de la instantánea al cambiar el ID de la cámara.",
-        "pl": "Odbuduj łącze migawki natychmiast po zmianie identyfikatora aparatu.",
-        "uk": "Відновіть посилання на знімок відразу після зміни ідентифікатора камери.",
-        "zh-cn": "当摄像机 ID 发生变化时，立即重建快照链接。"
       }
     },
     "titleLang": {

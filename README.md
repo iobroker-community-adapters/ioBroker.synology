@@ -87,7 +87,7 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 `sendTo('synology.0', 'help', {}, (res) => ...)` answers `{ help, commands }`: a description of all messages and states for AI agents (e.g. ioBroker.pi-agent) and script authors, and the list of all commands, each with `write: true` if it has an effect beyond returning information.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.2.1 (2026-11-28)
 - (Voodoo2man) Removed invalid defaults from object-valued command states.
 - (Voodoo2man) Automatically requested a fresh TOTP code after the first authentication rejection and reported a subsequent rejection.
 
@@ -111,13 +111,6 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 
 ### 3.3.2 (2026-10-23)
 - (Voodoo2man) Migrated the adapter to TypeScript, preserved legacy 2FA settings, and configured runtime builds during npm deployment.
-
-### 3.3.1 (2026-10-18)
-- (Voodoo2man) Improved polling defaults, connection logging, and handling of invalid credentials.
-- (Voodoo2man) Filtered harmless SSH notices and bound timers to the adapter lifecycle.
-- (Voodoo2man) Corrected semantic roles for system, volume, download, and surveillance states.
-- (Voodoo2man) Corrected the hard disk capacity state role.
-- (Voodoo2man) Migrated linting to ESLint 9 with the ioBroker standard configuration.
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

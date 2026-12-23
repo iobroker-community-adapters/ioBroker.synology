@@ -35,6 +35,7 @@ describe('message getSnapshot', () => {
     it('answers an error without a message or without camId instead of throwing', () => {
         const answers = [];
         const options = startWithStub({
+            on() {}, // Device Manager registers its own message listener
             log: { debug() {}, info() {}, warn() {}, error() {} },
             sendTo: (_from, command, message) => answers.push({ command, message }),
         });
@@ -45,5 +46,19 @@ describe('message getSnapshot', () => {
             { command: 'getSnapshot', message: { error: 'camId is missing' } },
             { command: 'getSnapshot', message: { error: 'camId is missing' } },
         ]);
+    });
+});
+
+describe('message getHealth', () => {
+    it('returns an empty findings array without configured cameras', async () => {
+        const answers = [];
+        const options = startWithStub({
+            on() {},
+            log: { debug() {}, info() {}, warn() {}, error() {} },
+            sendTo: (_from, command, message) => answers.push({ command, message }),
+        });
+        options.message({ command: 'getHealth', from: 'system.adapter.admin.0', message: { lang: 'de' }, callback: { id: 1 } });
+        await new Promise(resolve => setImmediate(resolve));
+        assert.deepEqual(answers, [{ command: 'getHealth', message: [] }]);
     });
 });

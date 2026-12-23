@@ -146,8 +146,13 @@
     "mode": "daemon",
     "messagebox": true,
     "supportedMessages": {
+      "deviceManager": true,
+      "health": true,
       "custom": true,
       "help": true
+    },
+    "osDependencies": {
+      "linux": ["ffmpeg"]
     },
     "compact": true,
     "adminUI": {

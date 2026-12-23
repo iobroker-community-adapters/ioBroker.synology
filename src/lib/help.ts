@@ -15,6 +15,7 @@ interface HelpCommand {
 /** The commands the message handler answers */
 const COMMANDS: HelpCommand[] = [
   { command: "help", write: false },
+  { command: "getHealth", write: false },
   { command: "getSnapshot", write: false },
 ];
 
@@ -30,6 +31,7 @@ Commands (sendTo synology.0):
   (iobroker-data/synology_0/snapshotCam_<camId>.jpg), or false if there is no picture. The same picture is in the
   ioBroker file synology.0/snapshotCam_<camId>.jpg (read it as a file to look at it). H.265 cameras are taken
   with ffmpeg from the RTSP stream. Without camId: {error: "camId is missing"}.
+- getHealth: installation health findings; reports missing FFmpeg when a requested H.265 snapshot needs conversion.
 - help: this text and the list of commands with their write flag.
 
 States (synology.0.*):

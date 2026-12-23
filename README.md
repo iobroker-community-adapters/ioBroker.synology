@@ -105,7 +105,7 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 `sendTo('synology.0', 'getHealth', {lang: 'en'}, (res) => ...)` returns current installation health findings, or an empty array when none apply.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.3.0 (2026-12-23)
 - (Voodoo2man) Added read-only Surveillance Station camera previews to Device Manager.
 - (Voodoo2man) Declared the Linux FFmpeg dependency, documented installation on other platforms and added a Health finding for missing FFmpeg.
 
@@ -130,9 +130,6 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 - (Voodoo2man) Corrected adapter state defaults and polling interval handling.
 - (Voodoo2man) Migrated Synology API access to the published syno library, retained automatic 2FA and adapter APIs, and required Node.js 24; DSM 5 support was removed.
 - (Voodoo2man) Raised the minimum Admin and js-controller versions.
-
-### 3.3.2 (2026-10-23)
-- (Voodoo2man) Migrated the adapter to TypeScript, preserved legacy 2FA settings, and configured runtime builds during npm deployment.
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

@@ -1,4 +1,7 @@
 # Older changes
+## 3.3.2 (2026-10-23)
+- (Voodoo2man) Migrated the adapter to TypeScript, preserved legacy 2FA settings, and configured runtime builds during npm deployment.
+
 ## 3.3.1 (2026-10-18)
 - (Voodoo2man) Improved polling defaults, connection logging, and handling of invalid credentials.
 - (Voodoo2man) Filtered harmless SSH notices and bound timers to the adapter lifecycle.

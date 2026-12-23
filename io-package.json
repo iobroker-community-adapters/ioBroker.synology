@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "synology",
-    "version": "4.2.1",
+    "version": "4.3.0",
     "news": {
+      "4.3.0": {
+        "en": "Added read-only Surveillance Station camera previews to Device Manager.\nDeclared the Linux FFmpeg dependency, documented installation on other platforms and added a Health finding for missing FFmpeg.",
+        "de": "Schreibgeschützte Kameravorschauen der Surveillance Station im Gerätemanager hinzugefügt.\nFFmpeg als Linux-Systemabhängigkeit angegeben, die Installation auf anderen Plattformen dokumentiert und eine Health-Warnung bei fehlendem FFmpeg hinzugefügt.",
+        "ru": "В диспетчер устройств добавлены доступные только для чтения предпросмотры камер Surveillance Station.\nFFmpeg указан как системная зависимость Linux, описана установка на других платформах и добавлено предупреждение о его отсутствии в проверке состояния системы.",
+        "pt": "Adicionadas pré-visualizações de câmaras da Surveillance Station em modo só de leitura ao Device Manager.\nDeclarada a dependência de sistema FFmpeg para Linux, documentada a instalação noutras plataformas e adicionado um aviso de integridade quando o FFmpeg está em falta.",
+        "nl": "Alleen-lezen cameravoorbeelden van Surveillance Station toegevoegd aan Apparaatbeheer.\nFFmpeg als Linux-systeemafhankelijkheid opgegeven, de installatie op andere platforms gedocumenteerd en een gezondheidswaarschuwing toegevoegd wanneer FFmpeg ontbreekt.",
+        "fr": "Ajout d’aperçus en lecture seule des caméras Surveillance Station dans le gestionnaire de périphériques.\nDéclaration de FFmpeg comme dépendance système Linux, documentation de l’installation sur les autres plateformes et ajout d’un avertissement de santé lorsque FFmpeg manque.",
+        "it": "Aggiunte anteprime in sola lettura delle telecamere Surveillance Station nel Device Manager.\nDichiarato FFmpeg come dipendenza di sistema per Linux, documentata l’installazione sulle altre piattaforme e aggiunto un avviso sullo stato del sistema quando FFmpeg manca.",
+        "es": "Añadidas vistas previas de solo lectura de cámaras de Surveillance Station al gestor de dispositivos.\nDeclarado FFmpeg como dependencia del sistema Linux, documentada la instalación en otras plataformas y añadido un aviso de salud cuando falta FFmpeg.",
+        "pl": "Dodano podglądy kamer Surveillance Station tylko do odczytu w Menedżerze urządzeń.\nZadeklarowano FFmpeg jako zależność systemową Linuksa, opisano instalację na innych platformach i dodano ostrzeżenie o braku FFmpeg w kontroli stanu systemu.",
+        "uk": "Додано доступні лише для читання попередні перегляди камер Surveillance Station у диспетчері пристроїв.\nFFmpeg визначено як системну залежність Linux, задокументовано встановлення на інших платформах і додано попередження про відсутність FFmpeg у перевірці стану системи.",
+        "zh-cn": "在设备管理器中添加了 Surveillance Station 摄像头的只读预览。\n将 FFmpeg 声明为 Linux 系统依赖项，记录了其他平台的安装方法，并添加了缺少 FFmpeg 时的健康检查警告。"
+      },
       "4.2.1": {
         "en": "Removed invalid defaults from object-valued command states.\nAutomatically requested a fresh TOTP code after the first authentication rejection and reported a subsequent rejection.",
         "de": "Ungültige Standardwerte aus Befehlszuständen mit Objektwerten entfernt.\nNach der ersten Ablehnung der Authentifizierung wurde automatisch ein neuer TOTP-Code angefordert; eine weitere Ablehnung wurde gemeldet.",
@@ -80,19 +93,6 @@
         "pl": "Poprawiono ustawienia domyślne ankietowania, rejestrowanie połączeń i obsługa nieprawidłowych danych uwierzytelniających.\nFiltrowane nieszkodliwe powiadomienia SSH i powiązane timery z cyklem życia adaptera.\nPoprawione role semantyczne dla stanów systemu, objętości, pobierania i nadzoru.\nPoprawiono rolę stanu pojemności dysku twardego.\nMigrowane linting do eSlint 9 ze standardową konfiguracją iOBroker.",
         "uk": "Покращено налаштування опитування за замовчуванням, журналювання з'єднань та обробка недійсних облікових даних.\nВідфільтровані нешкідливі повідомлення SSH та прив'язані таймери до життєвого циклу адаптера.\nВиправлені семантичні ролі для стану системи, обсягу, завантаження та спостереження.\nВиправлена роль стану ємності жорсткого диска.\nПеренесення ворсу на ESLint 9 зі стандартною конфігурацією IObroker.",
         "zh-cn": "改进了轮询默认值、连接记录和对无效凭据的处理。\n过滤了无害的 SSH 通知，并将计时器绑定到适配器生命周期。\n更正了系统、音量、下载和监控状态的语义角色。\n更正了硬盘容量状态的角色。\n使用 ioBroker 标准配置将 linting 迁移到了 ESLint 9。"
-      },
-      "3.3.0": {
-        "en": "Added a guarded FFmpeg fallback for H.265 camera snapshots.\nAdded optional SMART attribute polling over SSH.\nChanged SSH error logging from debug to warn.",
-        "de": "Schütztes FFmpeg-Fallback für H.265-Kamerashots hinzugefügt.\nOptionale SMART-Attributabfrage über SSH.\nSSH-Log von Debug zu Warnung geändert.",
-        "ru": "Добавлен защищенный запасной вариант FFmpeg для снимков камеры H.265.\nДобавлен дополнительный опрос атрибутов SMART через SSH.\nИзменено ведение журнала ошибок SSH с отладки на предупреждение.",
-        "pt": "Foi adicionado um FFmpeg protegido para fotos H.265.\nFoi adicionada a pesquisa de atributos SMART via SSH.\nMudou o log de erro SSH de debug para warn.",
-        "nl": "Een bewaakte FFmpeg-noodoplossing toegevoegd voor snapshots van H.265-camera's.\nOptionele ondervraging van SMART-kenmerken via SSH toegevoegd.\nSSH-foutregistratie is gewijzigd van debug naar waarschuwing.",
-        "fr": "Ajout d'un repli FFmpeg protégé pour les photos H.265.\nAjout d'un sondage d'attributs SMART en option via SSH.\nLe journal des erreurs SSH est passé de Debug à Warn.",
-        "it": "Aggiunto un fallback FFmpeg protetto per le foto H.265.\nAggiunto il polling SMART opzionale su SSH.\nLog SSH modificato da debug a warn.",
-        "es": "Se ha añadido un FFmpeg protegido para las fotos H.265.\nSe añadió el sondeo opcional de atributos SMART por SSH.\nCambió el registro de errores de SSH de debug a warn.",
-        "pl": "Dodano strzeżony zapasowy FFmpeg dla migawek aparatu H.265.\nDodano opcjonalne badanie atrybutu SMART nad SSH.\nZmieniono rejestrowanie błędów SSH z debugowania na ostrzeżenie.",
-        "uk": "Додано захищену резервну копію FFmpeg для знімків камери H.265.\nДодано додаткове опитування атрибутів SMART через SSH.\nЗмінено реєстрацію помилок SSH з налагодження на попередження.",
-        "zh-cn": "为 H.265 摄像机快照添加了受保护的 FFmpeg 后备功能。\n添加了通过 SSH 进行可选的 SMART 属性轮询。\n将 SSH 错误记录从调试更改为警告。"
       }
     },
     "titleLang": {
@@ -152,7 +152,9 @@
       "help": true
     },
     "osDependencies": {
-      "linux": ["ffmpeg"]
+      "linux": [
+        "ffmpeg"
+      ]
     },
     "compact": true,
     "adminUI": {

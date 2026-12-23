@@ -7,6 +7,39 @@ import {
   type Response as UndiciResponse,
 } from "undici";
 
+import {
+  webSocketPreviewSource,
+  type WebSocketPreviewSource,
+} from "./synologyWebSocketPreview.js";
+
+const previewTls = new WeakMap<Syno, boolean>();
+
+/**
+ * Reuse the current Surveillance Station session without adding a login or
+ * weakening the configured certificate policy.
+ *
+ * @param client Authenticated API client.
+ * @param id Camera ID.
+ */
+export function currentWebSocketPreviewSource(
+  client: Syno,
+  id: number,
+): WebSocketPreviewSource | undefined {
+  const sid = client.sessions?.[client.ss.sessionName]?._sid;
+  const rejectUnauthorized = previewTls.get(client);
+  if (!sid || rejectUnauthorized === undefined) {
+    return undefined;
+  }
+  return webSocketPreviewSource(
+    client.protocol,
+    client.host,
+    client.port,
+    id,
+    sid,
+    rejectUnauthorized,
+  );
+}
+
 export type StationApi = "dsm" | "fs" | "dl" | "as" | "vs" | "dtv" | "ss";
 
 export interface SynologyClientOptions {
@@ -147,6 +180,7 @@ export function createSynologyClient(
       : undefined,
   };
   const client = new Syno(config);
+  previewTls.set(client, !options.ignoreCertificateErrors);
   const dispatcher = new Agent({
     connect: { rejectUnauthorized: !options.ignoreCertificateErrors },
   });
@@ -214,7 +248,10 @@ export function createSynologyClient(
 
   return {
     client,
-    close: () => dispatcher.destroy(new Error("Synology adapter stopped")),
+    close: () => {
+      previewTls.delete(client);
+      return dispatcher.destroy(new Error("Synology adapter stopped"));
+    },
   };
 }
 

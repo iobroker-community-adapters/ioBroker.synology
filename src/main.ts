@@ -9,6 +9,14 @@ import * as path from "node:path";
 import SimpleSSH from "simple-ssh";
 import type { Syno } from "syno";
 import * as wol from "wol";
+import {
+  CameraDeviceManagement,
+  resolvePreviewSnapshot,
+  validSnapshotBuffer,
+  type PreviewCamera,
+} from "./lib/deviceManagement.js";
+import { FfmpegHealth } from "./lib/ffmpegHealth.js";
+import { RtspPreviewReaders } from "./lib/rtspPreviewReader.js";
 import { createSnapshotLink } from "./lib/snapshotLink.js";
 import { COMMANDS, HELP } from "./lib/help.js";
 import { getCameraStatus } from "./lib/cameraStatus.js";
@@ -17,6 +25,7 @@ import {
   createKeyedQueue,
   createRtspUrl,
   getCameraCodec,
+  h265SnapshotArguments,
   isH265,
 } from "./lib/rtspSnapshot.js";
 import { parseSmartAttributes } from "./lib/smartAttributes.js";
@@ -37,6 +46,7 @@ import { isUnavailableStationProbeError } from "./lib/stationAvailability.js";
 import {
   callSynology,
   createSynologyClient,
+  currentWebSocketPreviewSource,
   resolveApiVersion,
   SynologyClientError,
   callHyperBackup,
@@ -48,6 +58,20 @@ const utils = adapterCore as typeof adapterCore & {
 };
 
 let adapter: ioBroker.Adapter;
+let previewCameras: PreviewCamera[] = [];
+const ffmpegHealth = new FfmpegHealth();
+const previewReaders = new RtspPreviewReaders(
+  undefined,
+  undefined,
+  undefined,
+  () =>
+    adapter.log.warn(
+      "FFmpeg is missing or not available in PATH on the ioBroker host. Install FFmpeg for fast camera previews and H.265 conversion; native H.264 snapshots remain available.",
+    ),
+);
+const nativePreviewUnsupported = new Map<number, number>();
+const webSocketPreviewRetry = new Map<number, number>();
+const webSocketPreviewSeen = new Set<number>();
 let syno: Syno | null = null;
 let closeSynologyClient: (() => Promise<void>) | undefined;
 let smartPollInProgress = false;
@@ -142,7 +166,12 @@ function startAdapter(
   options: ioBroker.AdapterOptions = {} as ioBroker.AdapterOptions,
 ): ioBroker.Adapter {
   adapterUnloading = false;
-  return (adapter = utils.adapter(
+  previewCameras = [];
+  nativePreviewUnsupported.clear();
+  webSocketPreviewRetry.clear();
+  webSocketPreviewSeen.clear();
+  ffmpegHealth.reset();
+  adapter = utils.adapter(
     Object.assign({}, options, {
       systemConfig: true,
       name: "synology",
@@ -151,6 +180,11 @@ function startAdapter(
         callback: Parameters<NonNullable<ioBroker.AdapterOptions["unload"]>>[0],
       ) => {
         adapterUnloading = true;
+        previewCameras = [];
+        nativePreviewUnsupported.clear();
+        webSocketPreviewRetry.clear();
+        webSocketPreviewSeen.clear();
+        ffmpegHealth.reset();
         timeOutPoll && adapter.clearTimeout(timeOutPoll);
         timeOutReconnect && adapter.clearTimeout(timeOutReconnect);
         timeOut && adapter.clearTimeout(timeOut);
@@ -169,6 +203,7 @@ function startAdapter(
         closeSynologyClient = undefined;
         void Promise.allSettled([
           ...captures.map((capture) => capture.done),
+          previewReaders.stopAll(),
           closeClient,
         ]).then(() => callback());
       },
@@ -314,6 +349,9 @@ function startAdapter(
       message: (
         obj: Parameters<NonNullable<ioBroker.AdapterOptions["message"]>>[0],
       ) => {
+        if (obj.command?.startsWith("dm:")) {
+          return;
+        }
         if (typeof obj === "object" && obj.command) {
           debug(`message ******* ${JSON.stringify(obj)}`);
           if (obj.command === "help") {
@@ -324,6 +362,25 @@ function startAdapter(
                 { help: HELP, commands: COMMANDS },
                 obj.callback,
               );
+            return;
+          }
+          if (obj.command === "getHealth") {
+            if (obj.callback) {
+              void (
+                connect && !adapterUnloading
+                  ? ffmpegHealth.findings()
+                  : Promise.resolve([])
+              ).then((findings) => {
+                if (!adapterUnloading) {
+                  adapter.sendTo(
+                    obj.from,
+                    obj.command,
+                    connect ? findings : [],
+                    obj.callback,
+                  );
+                }
+              });
+            }
             return;
           }
           if (obj.command === "getSnapshot") {
@@ -348,7 +405,180 @@ function startAdapter(
         }
       },
     }),
-  ));
+  );
+  new CameraDeviceManagement(
+    adapter,
+    () => previewCameras,
+    () =>
+      !adapterUnloading &&
+      !firstStart &&
+      connect &&
+      !!syno &&
+      states.api.ss.installed,
+    async (cameraId, preferFast) => {
+      const client = syno;
+      if (!client || adapterUnloading || !connect) {
+        return null;
+      }
+      const current = previewCameras.find((camera) => camera.id === cameraId);
+      const available = (): boolean =>
+        client === syno &&
+        !adapterUnloading &&
+        connect &&
+        previewCameras.some(
+          (camera) =>
+            camera.id === cameraId &&
+            camera.name === current?.name &&
+            camera.codec === current?.codec &&
+            camera.enabled !== false &&
+            ![
+              "Deleted",
+              "Disabled",
+              "Disconnected",
+              "Unavailable",
+              "Inaccessible",
+              "Server disconnected",
+              "Unauthorized",
+              "No video",
+            ].includes(camera.status ?? ""),
+        );
+      const camera =
+        current && states.SurveillanceStation.cameras[current.name];
+      if (!camera || camera.id !== cameraId || !available()) {
+        return null;
+      }
+      const knownUnsupported = nativePreviewUnsupported.get(cameraId);
+      const fallback = async (): Promise<Buffer | null> => {
+        if (!available() || enqueueH265Snapshot.isBusy(cameraId)) {
+          return null;
+        }
+        if (previewReaders.has(cameraId)) {
+          const webSocket = previewReaders.usesWebSocket(cameraId);
+          const image = await previewReaders.request(
+            cameraId,
+            undefined,
+            available,
+          );
+          if (image || !webSocket || !available()) {
+            return image;
+          }
+          await previewReaders.stop(cameraId);
+        }
+        if (
+          isH265(camera.codec) &&
+          (knownUnsupported === undefined ||
+            Date.now() - knownUnsupported >= 300000)
+        ) {
+          nativePreviewUnsupported.set(cameraId, Date.now());
+        }
+        // This live-only endpoint is an optional compatibility transport.
+        // A failed probe is backed off and the established RTSP path remains.
+        if (
+          isH265(camera.codec) &&
+          previewReaders.canStart() &&
+          (webSocketPreviewRetry.get(cameraId) ?? 0) <= Date.now()
+        ) {
+          const webSocketSource = currentWebSocketPreviewSource(
+            client,
+            cameraId,
+          );
+          if (webSocketSource) {
+            ffmpegHealth.require(cameraId);
+            const image = await previewReaders.request(
+              cameraId,
+              undefined,
+              available,
+              true,
+              webSocketSource,
+              () => {
+                if (available()) {
+                  webSocketPreviewRetry.set(cameraId, Date.now() + 300000);
+                  adapter.log.debug(
+                    `H.265 Device Manager preview for camera ${cameraId}: NAS WebSocket unavailable; using RTSP fallback.`,
+                  );
+                }
+              },
+            );
+            if (image) {
+              if (!webSocketPreviewSeen.has(cameraId)) {
+                webSocketPreviewSeen.add(cameraId);
+                adapter.log.debug(
+                  `H.265 Device Manager preview for camera ${cameraId}: using NAS WebSocket.`,
+                );
+              }
+              return image;
+            }
+            await previewReaders.stop(cameraId);
+            if (!available() || enqueueH265Snapshot.isBusy(cameraId)) {
+              return null;
+            }
+          }
+        }
+        const source = { ...camera };
+        if (!source.linkRtspOverHttpPath || !source.linkRtspPath) {
+          const response = await callSynology(
+            client,
+            "ss",
+            "getLiveViewPathCamera",
+            { idList: String(cameraId) },
+          );
+          if (!Array.isArray(response)) {
+            return null;
+          }
+          const entry = response.find(
+            (item) => isRecord(item) && Number(item.id) === cameraId,
+          );
+          if (
+            !entry ||
+            typeof entry.rtspOverHttpPath !== "string" ||
+            typeof entry.rtspPath !== "string"
+          ) {
+            return null;
+          }
+          source.linkRtspOverHttpPath = entry.rtspOverHttpPath;
+          source.linkRtspPath = entry.rtspPath;
+        }
+        if (!available() || enqueueH265Snapshot.isBusy(cameraId)) {
+          return null;
+        }
+        const url = createRtspUrl({ ...source, id: cameraId }, client.host);
+        if (isH265(camera.codec)) {
+          ffmpegHealth.require(cameraId);
+        }
+        return previewReaders.request(
+          cameraId,
+          url,
+          available,
+          isH265(camera.codec),
+        );
+      };
+      return resolvePreviewSnapshot(
+        camera.codec,
+        () =>
+          isH265(camera.codec) &&
+          (previewReaders.has(cameraId) ||
+            (knownUnsupported !== undefined &&
+              Date.now() - knownUnsupported < 300000))
+            ? Promise.resolve(null)
+            : callSynology(client, "ss", "getSnapshotCamera", {
+                cameraId,
+                preview: true,
+                version: 7,
+              }).then((value) => {
+                if (available() && validSnapshotBuffer(value)) {
+                  nativePreviewUnsupported.delete(cameraId);
+                  ffmpegHealth.forget(cameraId);
+                }
+                return value;
+              }),
+        fallback,
+        available,
+        preferFast,
+      );
+    },
+    (id) => previewReaders.has(id),
+  );
+  return adapter;
 }
 
 function wake(mac: string): void {
@@ -1632,6 +1862,9 @@ function getSnapshotCamera(camid: unknown, cb?: SnapshotCallback): void {
           );
           return cb && cb(false);
         }
+        if (connect && !adapterUnloading) {
+          ffmpegHealth.require(cameraId);
+        }
         captureH265Snapshot(camera, cameraId, (result) => cb?.(result));
       });
     }
@@ -1647,6 +1880,9 @@ function getSnapshotCamera(camid: unknown, cb?: SnapshotCallback): void {
     }
 
     try {
+      if (validSnapshotBuffer(buf)) {
+        ffmpegHealth.forget(cameraId);
+      }
       const filename = `snapshotCam_${cameraId}.jpg`;
       const localPath = path.join(dir, filename);
       await adapter.writeFileAsync(adapter.namespace, filename, buf);
@@ -1682,7 +1918,8 @@ function captureH265Snapshot(
   cameraId: number,
   cb?: SnapshotCallback,
 ): void {
-  enqueueH265Snapshot(cameraId, () => {
+  enqueueH265Snapshot(cameraId, async () => {
+    await previewReaders.stop(cameraId);
     if (adapterUnloading) {
       return false;
     }
@@ -1799,29 +2036,13 @@ async function runH265Snapshot(
     });
     activeH265Captures.add(capture);
     try {
-      ffmpeg = spawn(
-        "ffmpeg",
-        [
-          "-hide_banner",
-          "-loglevel",
-          "error",
-          "-rtsp_transport",
-          "tcp",
-          "-i",
-          rtspUrl,
-          "-frames:v",
-          "1",
-          "-q:v",
-          "2",
-          "-y",
-          snapshotPath,
-        ],
-        { stdio: "ignore" },
-      );
+      ffmpeg = spawn("ffmpeg", h265SnapshotArguments(rtspUrl, snapshotPath), {
+        stdio: "ignore",
+      });
     } catch (err) {
       if (err instanceof Error && "code" in err && err.code === "ENOENT") {
         adapter.log.error(
-          "FFmpeg is not installed or not available in PATH; it is required for H.265 snapshots. Install via SSH on the ioBroker host: sudo apt update && sudo apt install ffmpeg",
+          "FFmpeg is not installed or not available in PATH; it is required for H.265 snapshots. See the platform-specific installation instructions in the adapter README.",
         );
       } else {
         adapter.log.error(
@@ -1838,7 +2059,7 @@ async function runH265Snapshot(
     ffmpeg.once("error", (err) => {
       if (err instanceof Error && "code" in err && err.code === "ENOENT") {
         adapter.log.error(
-          "FFmpeg is not installed or not available in PATH; it is required for H.265 snapshots. Install via SSH on the ioBroker host: sudo apt update && sudo apt install ffmpeg",
+          "FFmpeg is not installed or not available in PATH; it is required for H.265 snapshots. See the platform-specific installation instructions in the adapter README.",
         );
       } else {
         adapter.log.error(
@@ -1930,6 +2151,55 @@ interface SynologyCamera {
 function parselistCameras(res: { cameras: SynologyCamera[] }): void {
   debug(`listCameras - Response: ${JSON.stringify(res)}`);
   const arr = res.cameras;
+  if (!Array.isArray(arr)) {
+    return;
+  }
+  const unique = new Map<number, PreviewCamera>();
+  for (const camera of arr) {
+    const name = camera.newName || camera.name;
+    if (
+      Number.isSafeInteger(camera.id) &&
+      camera.id > 0 &&
+      typeof name === "string" &&
+      name
+    ) {
+      unique.set(camera.id, {
+        id: camera.id,
+        name,
+        model: camera.model,
+        vendor: camera.vendor,
+        codec: getCameraCodec(camera, stateSS.videoCodec),
+        enabled: camera.enabled,
+        status: getCameraStatus(camera),
+      });
+    }
+  }
+  for (const previous of previewCameras) {
+    const next = unique.get(previous.id);
+    if (
+      !next ||
+      next.name !== previous.name ||
+      next.codec !== previous.codec ||
+      next.enabled === false ||
+      [
+        "Deleted",
+        "Disabled",
+        "Disconnected",
+        "Unavailable",
+        "Inaccessible",
+        "Server disconnected",
+        "Unauthorized",
+        "No video",
+      ].includes(next.status ?? "")
+    ) {
+      nativePreviewUnsupported.delete(previous.id);
+      webSocketPreviewRetry.delete(previous.id);
+      webSocketPreviewSeen.delete(previous.id);
+      ffmpegHealth.forget(previous.id);
+      void previewReaders.stop(previous.id);
+    }
+  }
+  previewCameras = [...unique.values()];
   arr.forEach((cameraData) => {
     if (cameraData.newName) {
       cameraData.name = cameraData.newName; // DSM 7
@@ -3896,6 +4166,13 @@ function isTwoFactorEnabled(): boolean {
 }
 
 function setInfoConnection(val: boolean): void {
+  if (!val) {
+    nativePreviewUnsupported.clear();
+    webSocketPreviewRetry.clear();
+    webSocketPreviewSeen.clear();
+    ffmpegHealth.reset();
+    void previewReaders.stopAll();
+  }
   adapter.getState("info.connection", function (err, state) {
     if (!err && state != null) {
       if (state.val === val) {

@@ -3708,7 +3708,8 @@ async function setStates(): Promise<void> {
                     verifiedChannels.add(channelId);
                   }
                   const currentSmart = currentItem.smart as
-                    Record<string, unknown> | undefined;
+                    | Record<string, unknown>
+                    | undefined;
                   if (!currentSmart) {
                     continue;
                   }

@@ -1,21 +1,21 @@
 # Older changes
 ## 3.3.2 (2026-10-23)
-- (Voodoo2man) Migrated the adapter to TypeScript, preserved legacy 2FA settings, and configured runtime builds during npm deployment.
+- (@Voodoo2man) Migrated the adapter to TypeScript, preserved legacy 2FA settings, and configured runtime builds during npm deployment.
 
 ## 3.3.1 (2026-10-18)
-- (Voodoo2man) Improved polling defaults, connection logging, and handling of invalid credentials.
-- (Voodoo2man) Filtered harmless SSH notices and bound timers to the adapter lifecycle.
-- (Voodoo2man) Corrected semantic roles for system, volume, download, and surveillance states.
-- (Voodoo2man) Corrected the hard disk capacity state role.
-- (Voodoo2man) Migrated linting to ESLint 9 with the ioBroker standard configuration.
+- (@Voodoo2man) Improved polling defaults, connection logging, and handling of invalid credentials.
+- (@Voodoo2man) Filtered harmless SSH notices and bound timers to the adapter lifecycle.
+- (@Voodoo2man) Corrected semantic roles for system, volume, download, and surveillance states.
+- (@Voodoo2man) Corrected the hard disk capacity state role.
+- (@Voodoo2man) Migrated linting to ESLint 9 with the ioBroker standard configuration.
 
 ## 3.3.0 (2026-10-17)
-- (Voodoo2man) Added a guarded FFmpeg fallback for H.265 camera snapshots.
-- (Voodoo2man) Added optional SMART attribute polling over SSH.
-- (Voodoo2man) Changed SSH error logging from debug to warn.
+- (@Voodoo2man) Added a guarded FFmpeg fallback for H.265 camera snapshots.
+- (@Voodoo2man) Added optional SMART attribute polling over SSH.
+- (@Voodoo2man) Changed SSH error logging from debug to warn.
 
 ## 3.2.1 (2026-10-16)
-- (Voodoo2man) Rebuild the snapshot link immediately when a camera ID changes.
+- (@Voodoo2man) Rebuild the snapshot link immediately when a camera ID changes.
 
 ## 3.2.0 (2026-10-16)
 - (copilot) Adapter requires node.js >= 22 now

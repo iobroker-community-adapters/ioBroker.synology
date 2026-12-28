@@ -104,7 +104,14 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 
 `sendTo('synology.0', 'getHealth', {lang: 'en'}, (res) => ...)` returns current installation health findings, or an empty array when none apply.
 
+## Development
+
+Use Node.js 24 or newer. After `npm ci`, run `npm run lint` to check the shared ioBroker Oxlint/Oxfmt rules, `npm run format` to apply formatting, and `npm test` to type-check, build and test. Run `npm run test:integration` for the isolated ioBroker integration test. The compiler is provided by the shared Ox configuration (TypeScript 7.1).
+
 ## Changelog
+### **WORK IN PROGRESS**
+- (@Voodoo2man) Migrated development linting and formatting to the shared ioBroker Ox configuration and TypeScript 7.1.
+
 ### 4.3.0 (2026-12-23)
 - (Voodoo2man) Added read-only Surveillance Station camera previews to Device Manager.
 - (Voodoo2man) Declared the Linux FFmpeg dependency, documented installation on other platforms and added a Health finding for missing FFmpeg.

@@ -259,6 +259,122 @@
       "native": {}
     },
     {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Information",
+          "de": "Informationen",
+          "ru": "Информация",
+          "pt": "Informações",
+          "nl": "Informatie",
+          "fr": "Informations",
+          "it": "Informazioni",
+          "es": "Información",
+          "pl": "Informacje",
+          "uk": "Інформація",
+          "zh-cn": "信息"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "commands",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Commands",
+          "de": "Befehle",
+          "ru": "Команды",
+          "pt": "Comandos",
+          "nl": "Opdrachten",
+          "fr": "Commandes",
+          "it": "Comandi",
+          "es": "Comandos",
+          "pl": "Polecenia",
+          "uk": "Команди",
+          "zh-cn": "命令"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "DiskStationManager",
+      "type": "channel",
+      "common": {
+        "name": "DiskStationManager"
+      },
+      "native": {}
+    },
+    {
+      "_id": "FileStation",
+      "type": "channel",
+      "common": {
+        "name": "FileStation"
+      },
+      "native": {}
+    },
+    {
+      "_id": "FileStation.sharing",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Sharing",
+          "de": "Freigaben",
+          "ru": "Общий доступ",
+          "pt": "Compartilhamento",
+          "nl": "Delen",
+          "fr": "Partage",
+          "it": "Condivisione",
+          "es": "Compartir",
+          "pl": "Udostępnianie",
+          "uk": "Спільний доступ",
+          "zh-cn": "共享"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "DownloadStation",
+      "type": "channel",
+      "common": {
+        "name": "DownloadStation"
+      },
+      "native": {}
+    },
+    {
+      "_id": "AudioStation",
+      "type": "channel",
+      "common": {
+        "name": "AudioStation"
+      },
+      "native": {}
+    },
+    {
+      "_id": "VideoStation",
+      "type": "channel",
+      "common": {
+        "name": "VideoStation"
+      },
+      "native": {}
+    },
+    {
+      "_id": "VideoStation_DTV",
+      "type": "channel",
+      "common": {
+        "name": "VideoStation_DTV"
+      },
+      "native": {}
+    },
+    {
+      "_id": "SurveillanceStation",
+      "type": "channel",
+      "common": {
+        "name": "SurveillanceStation"
+      },
+      "native": {}
+    },
+    {
       "_id": "info.connection",
       "type": "state",
       "common": {

@@ -16,6 +16,7 @@ import {
   type PreviewCamera,
 } from "./lib/deviceManagement.js";
 import { FfmpegHealth } from "./lib/ffmpegHealth.js";
+import { ObjectHierarchy } from "./lib/objectHierarchy.js";
 import { RtspPreviewReaders } from "./lib/rtspPreviewReader.js";
 import { createSnapshotLink } from "./lib/snapshotLink.js";
 import { COMMANDS, HELP } from "./lib/help.js";
@@ -103,7 +104,7 @@ interface H265Capture {
 }
 const activeH265Captures = new Set<H265Capture>();
 const enqueueH265Snapshot = createKeyedQueue();
-const verifiedChannels = new Set<string>();
+let hierarchy: ObjectHierarchy;
 const smartAttributeMetadata = {
   Temperature_Celsius: {
     role: "value.temperature",
@@ -578,6 +579,7 @@ function startAdapter(
     },
     (id) => previewReaders.has(id),
   );
+  hierarchy = new ObjectHierarchy(adapter);
   return adapter;
 }
 
@@ -2406,11 +2408,7 @@ async function syncHyperBackupTaskChannels(
   for (const id of staleChannels) {
     await adapter.delObjectAsync(id, { recursive: true });
   }
-  await adapter.setObjectNotExistsAsync("HyperBackup.tasks", {
-    type: "channel",
-    common: { name: "Tasks" },
-    native: {},
-  });
+  await hierarchy.ensureChannel("HyperBackup.tasks", "Tasks");
   for (const task of tasks) {
     const channelId = hyperBackupTaskChannelId(task.id);
     if (statusFailures.has(task.id)) {
@@ -3692,6 +3690,18 @@ async function setStates(): Promise<void> {
               if (previousItem !== previousValue) {
                 previousEntries[key] = previousItem;
               }
+              if (
+                _api === "AudioStation" &&
+                _type === "players" &&
+                typeof currentItem.player_name === "string"
+              ) {
+                // Preserve the descriptive player name when creating a new parent.
+                await hierarchy.ensureChannel(
+                  `${_api}.${_type}.${key}`,
+                  currentItem.player_name,
+                  { id: currentItem.player_name },
+                );
+              }
               for (const key2 of Object.keys(currentItem)) {
                 if (
                   _api === "DiskStationManager" &&
@@ -3699,14 +3709,7 @@ async function setStates(): Promise<void> {
                   key2 === "smart"
                 ) {
                   const channelId = `${_api}.${_type}.${key}.smart`;
-                  if (!verifiedChannels.has(channelId)) {
-                    await adapter.extendObjectAsync(channelId, {
-                      type: "channel",
-                      common: { name: "SMART" },
-                      native: {},
-                    });
-                    verifiedChannels.add(channelId);
-                  }
+                  await hierarchy.ensureChannel(channelId, "SMART");
                   const currentSmart = currentItem.smart as
                     | Record<string, unknown>
                     | undefined;
@@ -3763,6 +3766,7 @@ async function setStates(): Promise<void> {
 async function setObject(id: string, val: unknown): Promise<void> {
   debug(`setObject ${JSON.stringify(id)}, val=${formatUnknown(val)}`);
   if (!verifiedObjects[id]) {
+    await hierarchy.ensureParents(id);
     let obj = null;
     try {
       obj = await adapter.getObjectAsync(id);
@@ -3873,14 +3877,13 @@ async function setObject(id: string, val: unknown): Promise<void> {
         }
         if (objectId === "player_name") {
           const ids = id.split(".").slice(0, -1).join(".");
-          await adapter.extendObjectAsync(ids, {
-            type: "channel",
-            common: {
-              name: String(val),
-              type: "state",
-            } as ioBroker.ChannelCommon,
-            native: { id: val },
-          });
+          const parent = await adapter.getObjectAsync(ids);
+          if (parent?.type === "channel") {
+            await adapter.extendObjectAsync(ids, {
+              common: { name: String(val) },
+              native: { id: val },
+            });
+          }
         }
       }
     } catch (err) {
@@ -3993,12 +3996,21 @@ function main(): void {
   }
   adapter.subscribeStates("*");
   setInfoConnection(false);
-  firstStartInfoStatePromise = setObject(
-    "info.firstStartCompleted",
-    false,
-  ).catch((err) => {
-    adapter.log.warn(`Cannot create first-start status: ${err.message}`);
-  });
+  firstStartInfoStatePromise = hierarchy
+    .repairExisting(
+      new Set([
+        ...Object.keys(states).filter((key) => key !== "api"),
+        "info",
+        "commands",
+      ]),
+    )
+    .catch((err) => {
+      adapter.log.warn(`Cannot repair missing parent objects: ${String(err)}`);
+    })
+    .then(() => setObject("info.firstStartCompleted", false))
+    .catch((err) => {
+      adapter.log.warn(`Cannot create first-start status: ${err.message}`);
+    });
   old_states = JSON.parse(JSON.stringify(states));
   const configuredPollTime = Number(adapter.config.polling);
   if (Number.isFinite(configuredPollTime) && configuredPollTime < 1000) {
@@ -4087,7 +4099,13 @@ function main(): void {
       }
     },
   );
-  void migrateLegacyTwoFactorSetting().then(newSyno);
+  void firstStartInfoStatePromise
+    .then(migrateLegacyTwoFactorSetting)
+    .then(() => {
+      if (!adapterUnloading) {
+        newSyno();
+      }
+    });
 }
 
 async function migrateLegacyTwoFactorSetting(): Promise<void> {

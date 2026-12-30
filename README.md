@@ -110,6 +110,7 @@ Use Node.js 24 or newer. After `npm ci`, run `npm run lint` to check the shared 
 
 ## Changelog
 ### **WORK IN PROGRESS**
+- (@Voodoo2man) Added missing parent objects for static and dynamically discovered data points, including existing installations.
 - (@Voodoo2man) Migrated development linting and formatting to the shared ioBroker Ox configuration and TypeScript 7.1.
 
 ### 4.3.0 (2026-12-23)

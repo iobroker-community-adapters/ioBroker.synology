@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "synology",
-    "version": "4.3.0",
+    "version": "4.3.1",
     "news": {
+      "4.3.1": {
+        "en": "Added missing parent objects for static and dynamically discovered data points, including existing installations.\nMigrated development linting and formatting to the shared ioBroker Ox configuration and TypeScript 7.1.",
+        "de": "Fehlende übergeordnete Objekte für statische und dynamisch ermittelte Datenpunkte ergänzt, auch bei bestehenden Installationen.\nLinting und Formatierung bei der Entwicklung auf die gemeinsame ioBroker-Ox-Konfiguration und TypeScript 7.1 umgestellt.",
+        "ru": "Добавлены недостающие родительские объекты для статических и динамически обнаруживаемых точек данных, в том числе в существующих установках.\nПроверка и форматирование кода переведены на общую конфигурацию ioBroker Ox и TypeScript 7.1.",
+        "pt": "Adicionados os objetos-pai em falta para pontos de dados estáticos e detetados dinamicamente, incluindo instalações existentes.\nA verificação e a formatação do código passaram a utilizar a configuração partilhada ioBroker Ox e TypeScript 7.1.",
+        "nl": "Ontbrekende bovenliggende objecten voor statische en dynamisch ontdekte datapunten toegevoegd, ook bij bestaande installaties.\nLinting en formattering voor ontwikkeling overgezet naar de gedeelde ioBroker Ox-configuratie en TypeScript 7.1.",
+        "fr": "Ajout des objets parents manquants pour les points de données statiques et découverts dynamiquement, y compris dans les installations existantes.\nMigration de la vérification et du formatage du code vers la configuration partagée ioBroker Ox et TypeScript 7.1.",
+        "it": "Aggiunti gli oggetti padre mancanti per i punti dati statici e rilevati dinamicamente, anche nelle installazioni esistenti.\nMigrazione del linting e della formattazione del codice alla configurazione condivisa ioBroker Ox e a TypeScript 7.1.",
+        "es": "Se añadieron los objetos padre que faltaban para los puntos de datos estáticos y detectados dinámicamente, también en instalaciones existentes.\nSe migraron la comprobación y el formato del código a la configuración compartida de ioBroker Ox y a TypeScript 7.1.",
+        "pl": "Dodano brakujące obiekty nadrzędne dla statycznych i dynamicznie wykrywanych punktów danych, również w istniejących instalacjach.\nSprawdzanie i formatowanie kodu przeniesiono do wspólnej konfiguracji ioBroker Ox i TypeScript 7.1.",
+        "uk": "Додано відсутні батьківські об’єкти для статичних і динамічно виявлених точок даних, зокрема в наявних інсталяціях.\nПеревірку та форматування коду перенесено на спільну конфігурацію ioBroker Ox і TypeScript 7.1.",
+        "zh-cn": "为静态和动态发现的数据点补充缺失的父对象，包括现有安装。\n将开发中的代码检查和格式化迁移到共享的 ioBroker Ox 配置和 TypeScript 7.1。"
+      },
       "4.3.0": {
         "en": "Added read-only Surveillance Station camera previews to Device Manager.\nDeclared the Linux FFmpeg dependency, documented installation on other platforms and added a Health finding for missing FFmpeg.",
         "de": "Schreibgeschützte Kameravorschauen der Surveillance Station im Gerätemanager hinzugefügt.\nFFmpeg als Linux-Systemabhängigkeit angegeben, die Installation auf anderen Plattformen dokumentiert und eine Health-Warnung bei fehlendem FFmpeg hinzugefügt.",
@@ -80,19 +93,6 @@
         "pl": "Przeniesiono adapter do TypeScript, zachował starsze ustawienia 2FA i skonfigurował kompilacje wykonawcze podczas wdrażania npm.",
         "uk": "Перемістив адаптер до TypeScript, зберіг застарілі параметри 2FA та налаштував збірки виконання під час розгортання npm.",
         "zh-cn": "将适配器迁移到 TypeScript，保留了传统的 2FA 设置，并在 npm 部署期间配置了运行时构建。"
-      },
-      "3.3.1": {
-        "en": "Improved polling defaults, connection logging, and handling of invalid credentials.\nFiltered harmless SSH notices and bound timers to the adapter lifecycle.\nCorrected semantic roles for system, volume, download, and surveillance states.\nCorrected the hard disk capacity state role.\nMigrated linting to ESLint 9 with the ioBroker standard configuration.",
-        "de": "Verbesserte Abfragestandards, Logging und Umgang mit ungültigen Zugangsdaten.\nFiltert harmlose SSH-Hinweise und bindet Timer an Adapter-Lifecycle.\nKorrigierte Semantik für System, Volumen, Download und Überwachung.\nDie Festplattenzustands-Rolle wurde korrigiert.\nLinting mit der ioBroker-Standardkonfiguration auf ESLint 9 migriert.",
-        "ru": "Улучшены настройки опроса по умолчанию, ведение журнала подключений и обработка недействительных учетных данных.\nОтфильтрованные безвредные уведомления SSH и привязанные таймеры к жизненному циклу адаптера.\nИсправлены семантические роли для состояний системы, тома, загрузки и наблюдения.\nИсправлена роль состояния емкости жесткого диска.\nПеренесено линтинг на ESLint 9 со стандартной конфигурацией IOBroker.",
-        "pt": "Padrões de pesquisa, registro de conexão e tratamento de credenciais inválidas.\nFiltrou avisos SSH inofensivos e limitou o ciclo de vida do adaptador.\nCorrigiu as funções semânticas do sistema, volume, download e vigilância.\nCorrigida a função de estado do HD.\nMigrou o linting para ESLint 9 com a configuração padrão IOBroker.",
-        "nl": "Verbeterde standaardinstellingen voor peilingen, logboekregistratie van verbindingen en verwerking van ongeldige inloggegevens.\nOnschadelijke SSH-meldingen gefilterd en timers gekoppeld aan de levenscyclus van de adapter.\nGecorrigeerde semantische rollen voor systeem-, volume-, download- en bewakingsstatussen.\nDe rol van de capaciteitsstatus van de harde schijf is gecorrigeerd.\nLinting gemigreerd naar ESLint 9 met de standaardconfiguratie van IOBroker.",
-        "fr": "Paramètres de sondage par défaut, journalisation des connexions et gestion des codes non valides.\nNotifications SSH inoffensives filtrées et minuteries liées au cycle de vie de l'adaptateur.\nRôles sémantiques corrigés pour le système, le volume, le téléchargement et la surveillance.\nL'état de la capacité du disque dur a été corrigé.\nJ'ai migré le linting vers ESLint 9 avec la configuration standard IObroker.",
-        "it": "Impostazioni di polling, log delle connessioni e gestione di credenziali non valide.\nAvvisi SSH innocui filtrati e legati al ciclo di vita dell'adattatore.\nRuoli semantici corretti per sistema, volume, download e sorveglianza.\nCorretto il ruolo di capacità del disco fisso.\nLinting migrato a ESLint 9 con la configurazione standard IObroker.",
-        "es": "Se mejoraron los valores de sondeo, el registro de conexiones y la gestión de credenciales no válidas.\nFiltró avisos SSH inofensivos y vinculó temporizadores al adaptador.\nSe corrigieron las funciones semánticas de los estados de sistema, volumen, descarga y vigilancia.\nSe corrigió el rol de estado de capacidad del disco duro.\nMigró Linting a ESLint 9 con la configuración estándar de IOBroker.",
-        "pl": "Poprawiono ustawienia domyślne ankietowania, rejestrowanie połączeń i obsługa nieprawidłowych danych uwierzytelniających.\nFiltrowane nieszkodliwe powiadomienia SSH i powiązane timery z cyklem życia adaptera.\nPoprawione role semantyczne dla stanów systemu, objętości, pobierania i nadzoru.\nPoprawiono rolę stanu pojemności dysku twardego.\nMigrowane linting do eSlint 9 ze standardową konfiguracją iOBroker.",
-        "uk": "Покращено налаштування опитування за замовчуванням, журналювання з'єднань та обробка недійсних облікових даних.\nВідфільтровані нешкідливі повідомлення SSH та прив'язані таймери до життєвого циклу адаптера.\nВиправлені семантичні ролі для стану системи, обсягу, завантаження та спостереження.\nВиправлена роль стану ємності жорсткого диска.\nПеренесення ворсу на ESLint 9 зі стандартною конфігурацією IObroker.",
-        "zh-cn": "改进了轮询默认值、连接记录和对无效凭据的处理。\n过滤了无害的 SSH 通知，并将计时器绑定到适配器生命周期。\n更正了系统、音量、下载和监控状态的语义角色。\n更正了硬盘容量状态的角色。\n使用 ioBroker 标准配置将 linting 迁移到了 ESLint 9。"
       }
     },
     "titleLang": {

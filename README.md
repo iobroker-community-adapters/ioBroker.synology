@@ -109,7 +109,7 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 Use Node.js 24 or newer. After `npm ci`, run `npm run lint` to check the shared ioBroker Oxlint/Oxfmt rules, `npm run format` to apply formatting, and `npm test` to type-check, build and test. Run `npm run test:integration` for the isolated ioBroker integration test. The compiler is provided by the shared Ox configuration (TypeScript 7.1).
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.3.1 (2026-12-30)
 - (@Voodoo2man) Added missing parent objects for static and dynamically discovered data points, including existing installations.
 - (@Voodoo2man) Migrated development linting and formatting to the shared ioBroker Ox configuration and TypeScript 7.1.
 
@@ -130,14 +130,6 @@ Use Node.js 24 or newer. After `npm ci`, run `npm run lint` to check the shared 
 - (@Voodoo2man) Reduced 2FA first-start delays by reusing station sessions and skipping disabled or unavailable optional APIs.
 - (@Voodoo2man) Added Hyper Backup
 - (@Voodoo2man) Corrected object state defaults and sendMethod input handling.
-
-### 4.0.0 (2026-10-24)
-- (@Voodoo2man) Added remaining free capacity for each storage volume.
-- (@Voodoo2man) Corrected Surveillance Station camera status mapping.
-- (GermanBluefox) Fixed crash when polling interval is stored as string (#559)
-- (@Voodoo2man) Corrected adapter state defaults and polling interval handling.
-- (@Voodoo2man) Migrated Synology API access to the published syno library, retained automatic 2FA and adapter APIs, and required Node.js 24; DSM 5 support was removed.
-- (@Voodoo2man) Raised the minimum Admin and js-controller versions.
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

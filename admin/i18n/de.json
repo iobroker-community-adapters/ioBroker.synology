@@ -1,8 +1,8 @@
 {
-    "(Standard 5001)": "(Standard 5001)",
-    "(optional, used for Wake on LAN)": "(optional, wird für Wake on LAN verwendet)",
-    "2fa_checkbox": "2-stufige Überprüfung",
-    "2fa_code": "Geheimschlüssel für die Bestätigung in zwei Schritten",
+    "(Standard 5001)": "Standard: 5000 (HTTP), 5001 (HTTPS)",
+    "(optional, used for Wake on LAN)": "(optional, für Wake on LAN)",
+    "2fa_checkbox": "Bestätigung in zwei Schritten",
+    "2fa_code": "Geheimer Schlüssel für die Bestätigung in zwei Schritten",
     "Audio Station": "Audio Station",
     "Download Station": "Download Station",
     "HTTPS": "HTTPS",
@@ -13,8 +13,10 @@
     "User": "Benutzer",
     "getservices": "Daten von Diensten empfangen",
     "host": "IP-Adresse",
-    "polling": "Parameterabrufzeit (ms)",
-    "slowPollingTime": "Abfragezeit für zusätzliche Parameter (ms)",
-    "ssh_port": "SSH-Port (für Neustart und Herunterfahren)",
-    "version": "API-Version"
+    "polling": "Abfrageintervall der Parameter (ms)",
+    "slowPollingTime": "Abfrageintervall der zusätzlichen Parameter (ms)",
+    "ssh_port": "SSH-Port (für Neustart, Herunterfahren und SMART-Attribute)",
+    "version": "API-Version",
+    "smart_over_ssh": "SMART-Attribute über SSH auslesen",
+    "smart_over_ssh_help": "Erfordert SSH-Zugriff und sudo-Berechtigungen auf dem NAS. Standardmäßig deaktiviert."
 }

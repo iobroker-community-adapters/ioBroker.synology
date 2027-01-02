@@ -1,12 +1,12 @@
 {
-    "(Standard 5001)": "(Standard 5001)",
+    "(Standard 5001)": "Default: 5000 (HTTP), 5001 (HTTPS)",
     "(optional, used for Wake on LAN)": "(optional, used for Wake on LAN)",
     "2fa_checkbox": "2-step verification",
     "2fa_code": "Secret key for 2-step verification",
     "Audio Station": "Audio Station",
     "Download Station": "Download Station",
     "HTTPS": "HTTPS",
-    "Mac address": "Mac address",
+    "Mac address": "MAC address",
     "Password": "Password",
     "Port": "Port",
     "Surveillance Station": "Surveillance Station",
@@ -15,6 +15,8 @@
     "host": "IP address",
     "polling": "Parameter polling time (ms)",
     "slowPollingTime": "Polling time for additional parameters (ms)",
-    "ssh_port": "SSH port (for Reboot and Shutdown)",
-    "version": "api Version"
+    "ssh_port": "SSH port (for reboot, shutdown and SMART attributes)",
+    "version": "API version",
+    "smart_over_ssh": "Read SMART attributes via SSH",
+    "smart_over_ssh_help": "Requires SSH access and sudo permissions on the NAS. Disabled by default."
 }

@@ -5,9 +5,9 @@
     "news": {
       "4.3.1": {
         "en": "Added missing parent objects for static and dynamically discovered data points, including existing installations.\nMigrated development linting and formatting to the shared ioBroker Ox configuration and TypeScript 7.1.",
-        "de": "Fehlende übergeordnete Objekte für statische und dynamisch ermittelte Datenpunkte ergänzt, auch bei bestehenden Installationen.\nLinting und Formatierung bei der Entwicklung auf die gemeinsame ioBroker-Ox-Konfiguration und TypeScript 7.1 umgestellt.",
+        "de": "Fehlende übergeordnete Objekte für statische und dynamisch ermittelte Zustände ergänzt, auch bei bestehenden Installationen.\nLinting und Formatierung bei der Entwicklung auf die gemeinsame ioBroker-Ox-Konfiguration und TypeScript 7.1 umgestellt.",
         "ru": "Добавлены недостающие родительские объекты для статических и динамически обнаруживаемых точек данных, в том числе в существующих установках.\nПроверка и форматирование кода переведены на общую конфигурацию ioBroker Ox и TypeScript 7.1.",
-        "pt": "Adicionados os objetos-pai em falta para pontos de dados estáticos e detetados dinamicamente, incluindo instalações existentes.\nA verificação e a formatação do código passaram a utilizar a configuração partilhada ioBroker Ox e TypeScript 7.1.",
+        "pt": "Adicionados os objetos pai ausentes para pontos de dados estáticos e detectados dinamicamente, inclusive em instalações existentes.\nA verificação e a formatação do código agora usam a configuração compartilhada ioBroker Ox e o TypeScript 7.1.",
         "nl": "Ontbrekende bovenliggende objecten voor statische en dynamisch ontdekte datapunten toegevoegd, ook bij bestaande installaties.\nLinting en formattering voor ontwikkeling overgezet naar de gedeelde ioBroker Ox-configuratie en TypeScript 7.1.",
         "fr": "Ajout des objets parents manquants pour les points de données statiques et découverts dynamiquement, y compris dans les installations existantes.\nMigration de la vérification et du formatage du code vers la configuration partagée ioBroker Ox et TypeScript 7.1.",
         "it": "Aggiunti gli oggetti padre mancanti per i punti dati statici e rilevati dinamicamente, anche nelle installazioni esistenti.\nMigrazione del linting e della formattazione del codice alla configurazione condivisa ioBroker Ox e a TypeScript 7.1.",
@@ -109,17 +109,17 @@
       "uk": "Synology NAS"
     },
     "desc": {
-      "en": "Get status and control your NAS Synology",
-      "de": "Erhalten Sie Status und steuern Sie Ihre NAS Synology",
-      "ru": "Позволяет получать статус и управлять NAS Synology",
-      "pt": "Obtenha status e controle sua NAS Synology",
-      "nl": "Krijg status en controleer uw NAS Synology",
-      "fr": "Obtenez le statut et contrôlez votre NAS Synology",
-      "it": "Ottieni lo stato e controlla la tua Synology NAS",
-      "es": "Obtenga el estado y controle su NAS Synology",
-      "pl": "Uzyskaj status i kontroluj swój NAS Synology",
-      "zh-cn": "获取状态并控制您的 NAS Synology",
-      "uk": "Отримайте статус і керуйте своїм NAS Synology"
+      "en": "Status and control of a Synology NAS",
+      "de": "Status und Steuerung eines Synology-NAS",
+      "ru": "Состояние и управление NAS Synology",
+      "pt": "Status e controle de um NAS Synology",
+      "nl": "Status en bediening van een Synology NAS",
+      "fr": "État et contrôle d'un NAS Synology",
+      "it": "Stato e controllo di un NAS Synology",
+      "es": "Estado y control de un NAS Synology",
+      "pl": "Stan i sterowanie serwerem NAS Synology",
+      "zh-cn": "Synology NAS 的状态读取与控制",
+      "uk": "Стан і керування NAS Synology"
     },
     "authors": [
       "instalator <Voodoo2man@outlook.de>",

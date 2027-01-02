@@ -24,7 +24,7 @@ If you use 2FA in DSM6/7 see instructions [here](docs/en/template.md). After the
 This adapter requires Node.js 24 or newer. DSM 5 is no longer supported because the current Synology API definitions include DSM 6 and DSM 7 only. Existing DSM 5 settings are not changed automatically; configure a supported DSM version before starting the adapter.
 
 ### Reboot and Shutdown
-The adapter will do this via SSH since v2.1.4, so please set the SSH port in the adapter setttings. You can see it in the Synology settings:
+The adapter will do this via SSH since v2.1.4, so please set the SSH port in the adapter settings. You can see it in the Synology settings:
 ![grafik](https://user-images.githubusercontent.com/6681528/161436776-bd04b0c6-cfb2-47ab-9bee-7ea700575bbb.png)
 ![grafik](https://user-images.githubusercontent.com/6681528/161436897-174f3396-c2bb-4248-b91c-707005f7d2a8.png)
 
@@ -109,6 +109,11 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 Use Node.js 24 or newer. After `npm ci`, run `npm run lint` to check the shared ioBroker Oxlint/Oxfmt rules, `npm run format` to apply formatting, and `npm test` to type-check, build and test. Run `npm run test:integration` for the isolated ioBroker integration test. The compiler is provided by the shared Ox configuration (TypeScript 7.1).
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- (@Apollon77) Revised all texts and the translations
+
 ### 4.3.1 (2026-12-30)
 - (@Voodoo2man) Added missing parent objects for static and dynamically discovered data points, including existing installations.
 - (@Voodoo2man) Migrated development linting and formatting to the shared ioBroker Ox configuration and TypeScript 7.1.
